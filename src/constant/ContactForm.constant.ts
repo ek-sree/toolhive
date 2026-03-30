@@ -1,0 +1,40 @@
+import { Send, Loader2, CheckCircle2, IndianRupee, CircleFadingPlus, MessageCircle } from "lucide-react"
+
+export const socialLinks = [
+  {
+    icon: IndianRupee,
+    label: "GPay / UPI",
+    value: "sreeharisree105-1@oksbi",       
+    href: "upi://pay?pa=sreeharisree105-1@oksbi&pn=Sreehari&cu=INR", 
+    color: "from-blue-500 to-indigo-500",
+    shadow: "shadow-blue-500/40",
+    border: "border-blue-500/30",
+    bg: "bg-blue-500/10",
+    hoverBg: "hover:bg-blue-500/20",
+    text: "text-blue-400",
+  },
+  {
+    icon: CircleFadingPlus,
+    label: "Instagram",
+    value: "@sree.hari.ek",
+    href: "https://instagram.com/sree.hari.ek",
+    color: "from-pink-500 to-orange-500",
+    shadow: "shadow-pink-500/40",
+    border: "border-pink-500/30",
+    bg: "bg-pink-500/10",
+    hoverBg: "hover:bg-pink-500/20",
+    text: "text-pink-400",
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: "+91 9562605265",
+    href: "https://wa.me/919562605265",
+    color: "from-green-400 to-teal-500",
+    shadow: "shadow-teal-500/40",
+    border: "border-teal-500/30",
+    bg: "bg-teal-500/10",
+    hoverBg: "hover:bg-teal-500/20",
+    text: "text-teal-400",
+  },
+]

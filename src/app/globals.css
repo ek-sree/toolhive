@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+/* --------------------------
+   Color palette (design tokens)
+   -------------------------- */
+@theme {
+  /* Font Family */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* --font-sans: "Inter", sans-serif;       font-sans */
+  --font-navfont: "Inter", sans-serif;    /* font-navfont */
+  --font-heading: "Poppins", sans-serif;
+
+  /* Primary (purple) */
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #7c3aed;
+  --color-primary-600: #6d28d9;
+  --color-primary-700: #5b21b6;
+  --color-primary-800: #4c1d95;
+  --color-primary-900: #3b145f;
+
+  /* Accent (pink) */
+  --color-accent-50: #fff1f8;
+  --color-accent-100: #ffe4f0;
+  --color-accent-200: #ffc9e6;
+  --color-accent-300: #ff9ccf;
+  --color-accent-400: #fb7185;
+  --color-accent-500: #ec4899;
+  --color-accent-600: #db2777;
+  --color-accent-700: #be185d;
+  --color-accent-800: #9d174d;
+  --color-accent-900: #831843;
+
+  /* Secondary (slate/gray) */
+  --color-secondary-50: #f8fafc;
+  --color-secondary-100: #f1f5f9;
+  --color-secondary-200: #e2e8f0;
+  --color-secondary-300: #cbd5e1;
+  --color-secondary-400: #94a3b8;
+  --color-secondary-500: #6b7280;
+  --color-secondary-600: #475569;
+  --color-secondary-700: #334155;
+  --color-secondary-800: #1f2937;
+  --color-secondary-900: #0b1220;
+
+  /* Success (green) */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success-800: #065f46;
+  --color-success-900: #064e3b;
+
+  /* Warning (amber) */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+
+  /* Danger (red) */
+  --color-danger-50: #fff1f2;
+  --color-danger-100: #ffe4e6;
+  --color-danger-200: #fecdd3;
+  --color-danger-300: #fda4af;
+  --color-danger-400: #fb7185;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-800: #991b1b;
+  --color-danger-900: #7f1d1d;
+}
+
+/* ── Reusable Component Classes ────────────────────────────── */
+@layer components {
+
+  /* ── Backgrounds ─────────────────────────── */
+
+  /* Page background  →  className="bg-main" */
+  .bg-main {
+    @apply bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950;
+  }
+
+  /* Hero section background  →  className="bg-hero" */
+ .bg-hero {
+  background-color: #1a0533;
+  background-image:
+    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(109, 40, 217, 0.9) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 15% 50%, rgba(99, 102, 241, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 90% 60%, rgba(219, 39, 119, 0.7) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(147, 51, 234, 0.4) 0%, transparent 70%);
+}
+
+  /* Card glass background  →  className="bg-card" */
+  .bg-card {
+    @apply bg-white/5;
+  }
+
+  /* Navigation bar background  →  className="bg-nav" */
+  .bg-nav {
+    @apply bg-slate-950/80;
+  }
+
+  /* Footer background  →  className="bg-footer" */
+  .bg-footer {
+    @apply bg-slate-950/50;
+  }
+
+  /* ── Gradients ───────────────────────────── */
+
+  /* Primary brand  →  className="gradient-primary" */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-purple-500 to-pink-500;
+  }
+
+  /* Dark overlay  →  className="gradient-primary-dark" */
+  .gradient-primary-dark {
+    @apply bg-gradient-to-r from-purple-600/20 to-pink-600/20;
+  }
+
+  /* Image / tech tools  →  className="gradient-blue-cyan" */
+  .gradient-blue-cyan {
+    @apply bg-gradient-to-r from-blue-500 to-cyan-500;
+  }
+
+  /* PDF / document tools  →  className="gradient-red-orange" */
+  .gradient-red-orange {
+    @apply bg-gradient-to-r from-red-500 to-orange-500;
+  }
+
+  /* Audio / success  →  className="gradient-green-emerald" */
+  .gradient-green-emerald {
+    @apply bg-gradient-to-r from-green-500 to-emerald-500;
+  }
+
+  /* Code formatter / warning  →  className="gradient-yellow-amber" */
+  .gradient-yellow-amber {
+    @apply bg-gradient-to-r from-yellow-500 to-amber-500;
+  }
+
+  /* ── Typography ──────────────────────────── */
+
+  /* Main hero heading  →  className="text-hero-xl" */
+  .text-hero-xl {
+    @apply text-4xl font-bold sm:text-6xl lg:text-7xl;
+  }
+
+  /* Page hero heading  →  className="text-hero" */
+  .text-hero {
+    @apply text-3xl font-bold sm:text-4xl lg:text-5xl;
+  }
+
+  /* Section heading  →  className="text-section-heading" */
+  .text-section-heading {
+    @apply text-3xl font-bold sm:text-4xl;
+  }
+
+  /* ── Buttons ─────────────────────────────── */
+
+  /* Primary CTA  →  className="btn-primary" */
+  .btn-primary {
+    @apply cursor-pointer rounded-xl bg-gradient-to-r from-purple-500 to-pink-500
+      px-8 py-4 font-medium text-white transition-all
+      hover:shadow-2xl hover:shadow-purple-500/50;
+  }
+
+  /* Secondary action  →  className="btn-secondary" */
+  .btn-secondary {
+    @apply cursor-pointer rounded-xl border border-white/10 bg-white/5
+      px-8 py-4 font-medium text-white backdrop-blur-sm transition-all
+      hover:bg-white/10;
+  }
+
+  /* ── Cards ───────────────────────────────── */
+
+  /* Tool selection card  →  className="tool-card" */
+  .tool-card {
+    @apply rounded-2xl border border-white/10 bg-white/5 p-6
+      backdrop-blur-sm transition-all
+      hover:border-purple-500/50 hover:bg-white/10;
+  }
+
+  /* ── Badge ───────────────────────────────── */
+
+  /* Category badge / tag  →  className="badge" */
+  .badge {
+    @apply rounded-full border border-purple-500/20 bg-purple-500/10
+      px-4 py-2 text-sm text-purple-300;
+  }
+}
+
+/* ── Base Styles ───────────────────────────────────────────── */
+body {
+  @apply font-sans;
+}

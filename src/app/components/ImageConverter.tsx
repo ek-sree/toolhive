@@ -135,7 +135,7 @@ const ImageConverter = () => {
                 <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold max-w-4xl">
                     <span className="text-white">Image Format</span>
                     <br />
-                    <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                    <span className="bg-linear-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
                         Converter
                     </span>
                 </h1>
@@ -191,7 +191,7 @@ const ImageConverter = () => {
                                             key={fmt.label}
                                             onClick={() => handleChangeFormat(fmt.label)}
                                             className={`py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${selectedFormat === fmt.label
-                                                    ? `bg-gradient-to-r ${fmt.color} text-white shadow-lg`
+                                                    ? `bg-linear-to-r ${fmt.color} text-white shadow-lg`
                                                     : "bg-white/5 border border-white/10 text-secondary-300 hover:bg-white/10"
                                                 }`}
                                         >

@@ -1,14 +1,10 @@
 'use client';
 
+import { navLinks } from "@/src/constant/Navbar.constant";
 import { Search, X, Menu, Hexagon, Zap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-
-const navLinks = [
-    { label: "Home",    href: "/" },
-    { label: "Contact", href: "/contact" },
-];
 
 const Navbar = () => {
     const pathname    = usePathname();
@@ -60,7 +56,7 @@ const Navbar = () => {
                                     `}
                                 >
                                     {pathname === link.href && (
-                                        <span className="absolute inset-0 rounded-lg bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30" />
+                                        <span className="absolute inset-0 rounded-lg bg-linear-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30" />
                                     )}
                                     <span className="relative">{link.label}</span>
                                 </Link>

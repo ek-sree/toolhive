@@ -14,8 +14,8 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email || !message.trim() || message.trim().length < 10) {
-      toast.error("Please fill in all fields and ensure the message is at least 10 characters long.")
+    if (!email || !message.trim() || message.trim().length < 5) {
+      toast.error("Please fill in all fields and ensure the message is at least 5 characters long.")
       return
     }
     
